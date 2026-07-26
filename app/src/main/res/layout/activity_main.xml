@@ -1,0 +1,1023 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main_gradient"
+    tools:context="com.secoms.meetus.presentation.call.MainActivity">
+
+    <!-- ================================================================= -->
+    <!-- 1. ZOOM DASHBOARD MAIN PANEL                                      -->
+    <!-- ================================================================= -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_screen_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Top Header Bar (User Profile & Status) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/header_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="16dp"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- User Greeting Info (Left Side) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/avatar_container"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_header_user_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hi, MeetUs User 👋"
+                    android:textColor="@color/light_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/status_dot"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_status_badge"
+                        android:backgroundTint="@color/status_connected" />
+
+                    <TextView
+                        android:id="@+id/tv_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Online • Jitsi Ready"
+                        android:textColor="@color/light_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Profile Avatar (Right Side - Mockup Style) -->
+            <FrameLayout
+                android:id="@+id/avatar_container"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_avatar_chip"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_avatar_initial"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="U"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Main Scrollable Dashboard Content -->
+        <ScrollView
+            android:id="@+id/dashboard_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            android:clipToPadding="false"
+            android:paddingBottom="120dp"
+            app:layout_constraintBottom_toTopOf="@id/bottom_navigation_bar"
+            app:layout_constraintTop_toBottomOf="@id/header_bar">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="24dp"
+                android:paddingBottom="24dp">
+
+                <!-- TAB SPECIFIC CONTENT CONTAINERS -->
+                <FrameLayout
+                    android:id="@+id/tab_content_frame"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <!-- =================================================== -->
+                    <!-- TAB 1: MEET & CHAT (EXACT MOCKUP UI MATCH)         -->
+                    <!-- =================================================== -->
+                    <LinearLayout
+                        android:id="@+id/container_tab_meet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="visible">
+
+                        <!-- HERO "NEW CONFERENCE" CARD -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/card_hero_conference"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_hero_conference_card"
+                            android:elevation="8dp"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:id="@+id/tv_hero_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="New conference"
+                                android:textColor="@color/white"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_hero_subtitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Create conference URL"
+                                android:textColor="@color/light_text_secondary"
+                                android:textSize="13sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/tv_hero_title" />
+
+                            <Button
+                                android:id="@+id/btn_hero_start_meeting"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp"
+                                android:layout_marginTop="16dp"
+                                android:background="@drawable/bg_zoom_blue_btn"
+                                android:paddingHorizontal="24dp"
+                                android:text="Start meeting"
+                                android:textColor="@color/white"
+                                android:textSize="13sp"
+                                android:textAllCaps="false"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/transparent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/tv_hero_subtitle" />
+
+                            <!-- Overlapping Avatar Group (Right Cluster) -->
+                            <FrameLayout
+                                android:id="@+id/cluster_avatar_1"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:background="@drawable/bg_avatar_ring_yellow"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:text="LH"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/cluster_avatar_2"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:layout_marginEnd="16dp"
+                                android:layout_marginTop="20dp"
+                                android:background="@drawable/bg_avatar_ring_blue"
+                                app:layout_constraintEnd_toStartOf="@id/cluster_avatar_1"
+                                app:layout_constraintTop_toTopOf="parent">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:text="MH"
+                                    android:textColor="@color/white"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/cluster_avatar_3"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/bg_avatar_ring_pink"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/cluster_avatar_1">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:text="KC"
+                                    android:textColor="@color/white"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+                            </FrameLayout>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- 2-GRID ACTION CARDS ("To come in" & "Schedule meeting") -->
+                        <LinearLayout
+                            android:id="@+id/quick_actions_grid"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <!-- Left Card: To come in (Cyan/Blue Gradient) -->
+                            <LinearLayout
+                                android:id="@+id/btn_action_join"
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="8dp"
+                                android:background="@drawable/bg_card_to_come_in"
+                                android:clickable="true"
+                                android:elevation="6dp"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/ic_zoom_new_meeting"
+                                    app:tint="@color/white"
+                                    android:contentDescription="To come in" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="To come in"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <!-- Right Card: Schedule meeting (Sky Blue Gradient) -->
+                            <LinearLayout
+                                android:id="@+id/btn_action_schedule"
+                                android:layout_width="0dp"
+                                android:layout_height="100dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_card_schedule_meeting"
+                                android:clickable="true"
+                                android:elevation="6dp"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/ic_zoom_schedule"
+                                    app:tint="@color/white"
+                                    android:contentDescription="Schedule meeting" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="Schedule meeting"
+                                    android:textColor="@color/white"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+
+                    <!-- =================================================== -->
+                    <!-- TAB 2: MEETINGS & HISTORY DEDICATED PAGE           -->
+                    <!-- =================================================== -->
+                    <LinearLayout
+                        android:id="@+id/container_tab_meetings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_title_tab_meetings"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Meetings &amp; History"
+                            android:textColor="@color/light_text_primary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <!-- PERSONAL MEETING ID (PMI) CARD -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/pmi_card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/bg_light_card"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:id="@+id/tv_pmi_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/pmi_title"
+                                android:textColor="@color/light_text_secondary"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_pmi_number"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/pmi_id_default"
+                                android:textColor="@color/light_text_primary"
+                                android:textSize="24sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.05"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/tv_pmi_label" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:orientation="horizontal"
+                                app:layout_constraintTop_toBottomOf="@id/tv_pmi_number">
+
+                                <Button
+                                    android:id="@+id/btn_start_pmi"
+                                    android:layout_width="0dp"
+                                    android:layout_height="44dp"
+                                    android:layout_weight="1"
+                                    android:layout_marginEnd="8dp"
+                                    android:background="@drawable/bg_zoom_blue_btn"
+                                    android:text="@string/btn_start_pmi"
+                                    android:textColor="@color/white"
+                                    android:textSize="13sp"
+                                    android:textAllCaps="false"
+                                    android:textStyle="bold"
+                                    app:backgroundTint="@color/transparent" />
+
+                                <Button
+                                    android:id="@+id/btn_copy_pmi"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_light_card"
+                                    android:drawableStart="@drawable/ic_copy"
+                                    android:drawablePadding="8dp"
+                                    android:paddingHorizontal="16dp"
+                                    android:text="@string/btn_copy_invite"
+                                    android:textColor="@color/light_text_secondary"
+                                    android:textSize="13sp"
+                                    android:textAllCaps="false"
+                                    android:textStyle="bold"
+                                    app:backgroundTint="@color/transparent" />
+                            </LinearLayout>
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Past / Recent Meetings List Header -->
+                        <TextView
+                            android:id="@+id/tv_history_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="24dp"
+                            android:text="@string/recent_meetings_title"
+                            android:textColor="@color/light_text_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <!-- Sample History Meeting Item 1 -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/item_recent_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_light_card"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:id="@+id/tv_recent_name_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Team Weekly Standup"
+                                android:textColor="@color/light_text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_recent_id_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="ID: MeetUs-TeamStandup"
+                                android:textColor="@color/light_text_secondary"
+                                android:textSize="12sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/tv_recent_name_1" />
+
+                            <Button
+                                android:id="@+id/btn_rejoin_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_zoom_blue_btn"
+                                android:paddingHorizontal="16dp"
+                                android:text="@string/btn_rejoin"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:textAllCaps="false"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/transparent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Sample History Meeting Item 2 -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/item_recent_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_light_card"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:id="@+id/tv_recent_name_2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Quick Tech Sync"
+                                android:textColor="@color/light_text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_recent_id_2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="ID: MeetUs-TechSync"
+                                android:textColor="@color/light_text_secondary"
+                                android:textSize="12sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/tv_recent_name_2" />
+
+                            <Button
+                                android:id="@+id/btn_rejoin_2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_zoom_blue_btn"
+                                android:paddingHorizontal="16dp"
+                                android:text="@string/btn_rejoin"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:textAllCaps="false"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/transparent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                    <!-- =================================================== -->
+                    <!-- TAB 3: SETTINGS DEDICATED PAGE                     -->
+                    <!-- =================================================== -->
+                    <LinearLayout
+                        android:id="@+id/container_tab_settings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_title_tab_settings"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Settings &amp; Preferences"
+                            android:textColor="@color/light_text_primary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <!-- Theme Switcher Card inside Settings -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/card_settings_theme"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/bg_light_card"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:id="@+id/tv_theme_card_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Appearance Mode"
+                                android:textColor="@color/light_text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/tv_theme_card_sub"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Switch between Light Mode and Dark Mode"
+                                android:textColor="@color/light_text_secondary"
+                                android:textSize="12sp"
+                                app:layout_constraintEnd_toStartOf="@id/switch_settings_dark_mode"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/tv_theme_card_title" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/switch_settings_dark_mode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Profile Display Name Setting Card -->
+                        <LinearLayout
+                            android:id="@+id/card_settings_profile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_light_card"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:id="@+id/tv_profile_card_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/settings_profile_title"
+                                android:textColor="@color/light_text_secondary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <EditText
+                                android:id="@+id/et_settings_display_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/bg_glass_panel"
+                                android:backgroundTint="#1A0E71EB"
+                                android:hint="Your Name"
+                                android:text="MeetUs User"
+                                android:inputType="textPersonName"
+                                android:paddingHorizontal="16dp"
+                                android:textColor="@color/light_text_primary"
+                                android:textColorHint="@color/light_text_muted"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/tv_server_card_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:text="@string/settings_server_title"
+                                android:textColor="@color/light_text_secondary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <EditText
+                                android:id="@+id/et_settings_server_url"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/bg_glass_panel"
+                                android:backgroundTint="#1A0E71EB"
+                                android:hint="@string/settings_server_hint"
+                                android:text="https://meet.jit.si"
+                                android:inputType="textUri"
+                                android:paddingHorizontal="16dp"
+                                android:textColor="@color/light_text_primary"
+                                android:textColorHint="@color/light_text_muted"
+                                android:textSize="14sp" />
+
+                            <Button
+                                android:id="@+id/btn_save_settings"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:layout_marginTop="20dp"
+                                android:background="@drawable/bg_zoom_blue_btn"
+                                android:text="@string/settings_save_btn"
+                                android:textColor="@color/white"
+                                android:textAllCaps="false"
+                                android:textStyle="bold"
+                                app:backgroundTint="@color/transparent" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <!-- 3. FULL-WIDTH BOTTOM NAVIGATION BAR WITH SLIDING ACTIVE INDICATOR -->
+        <FrameLayout
+            android:id="@+id/bottom_navigation_bar"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_full_bottom_nav_dark"
+            android:elevation="16dp"
+            android:paddingHorizontal="0dp"
+            android:paddingVertical="4dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <!-- Sliding Active Indicator Capsule -->
+            <View
+                android:id="@+id/nav_active_indicator_pill"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_nav_active_pill_light" />
+
+            <!-- Tabs Container -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <!-- Tab 1: Meet & Chat -->
+                <LinearLayout
+                    android:id="@+id/btn_nav_meet"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_meet"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_tab_meet"
+                        app:tint="@color/zoom_action_blue"
+                        android:contentDescription="Meet &amp; Chat" />
+
+                    <TextView
+                        android:id="@+id/tv_nav_meet"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tab_meet_chat"
+                        android:textColor="@color/zoom_action_blue"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Tab 2: Meetings -->
+                <LinearLayout
+                    android:id="@+id/btn_nav_meetings"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_meetings"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_tab_clock"
+                        app:tint="@color/light_text_secondary"
+                        android:contentDescription="Meetings" />
+
+                    <TextView
+                        android:id="@+id/tv_nav_meetings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tab_meetings"
+                        android:textColor="@color/light_text_secondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- Tab 3: Settings -->
+                <LinearLayout
+                    android:id="@+id/btn_nav_settings"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_settings"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_tab_settings"
+                        app:tint="@color/light_text_secondary"
+                        android:contentDescription="Settings" />
+
+                    <TextView
+                        android:id="@+id/tv_nav_settings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tab_settings"
+                        android:textColor="@color/light_text_secondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ================================================================= -->
+    <!-- 2. IN-CALL JITSI VIEW SCREEN PANEL                                -->
+    <!-- ================================================================= -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/call_screen_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <!-- Remote Video Fullscreen Container -->
+        <FrameLayout
+            android:id="@+id/remote_video_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/black">
+
+            <LinearLayout
+                android:id="@+id/waiting_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@color/bg_dark_start">
+
+                <ProgressBar
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="@color/zoom_action_blue" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/status_waiting_text"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="20dp"
+                    android:letterSpacing="0.02" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Floating Local Camera Preview -->
+        <FrameLayout
+            android:id="@+id/local_preview_card"
+            android:layout_width="120dp"
+            android:layout_height="180dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_local_preview"
+            android:clipToOutline="true"
+            android:elevation="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <FrameLayout
+                android:id="@+id/local_video_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <!-- Call Status Badge -->
+        <LinearLayout
+            android:id="@+id/call_status_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_status_badge"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="50dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <View
+                android:id="@+id/call_status_dot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_status_badge"
+                android:backgroundTint="@color/status_connecting" />
+
+            <TextView
+                android:id="@+id/tv_call_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Connecting..."
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginStart="6dp" />
+
+            <TextView
+                android:id="@+id/tv_call_timer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00"
+                android:textColor="#38BDF8"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                android:layout_marginStart="10dp" />
+        </LinearLayout>
+
+        <!-- Controls Overlay Panel -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/controls_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginBottom="40dp"
+            android:background="@drawable/bg_glass_panel"
+            android:paddingVertical="16dp"
+            android:paddingHorizontal="24dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageButton
+                android:id="@+id/btn_mute_audio"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_control_button"
+                android:src="@drawable/ic_mic"
+                android:contentDescription="Mute Audio"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btn_mute_video"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@+id/btn_mute_video"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_control_button"
+                android:src="@drawable/ic_videocam"
+                android:contentDescription="Mute Video"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btn_switch_camera"
+                app:layout_constraintStart_toEndOf="@id/btn_mute_audio"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@+id/btn_switch_camera"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_control_button"
+                android:src="@drawable/ic_switch_camera"
+                android:contentDescription="Switch Camera"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btn_end_call"
+                app:layout_constraintStart_toEndOf="@id/btn_mute_video"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@+id/btn_end_call"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_end_call_button"
+                android:src="@drawable/ic_call_end"
+                android:contentDescription="End Call"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/btn_switch_camera"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ================================================================= -->
+    <!-- 3. PERMISSIONS DENIED PANEL                                       -->
+    <!-- ================================================================= -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/permission_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E606090F"
+        android:padding="24dp"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass_panel"
+            android:padding="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/perm_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/permission_denied_title"
+                android:textColor="@color/status_failed"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/perm_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/permission_denied_message"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:layout_marginTop="12dp"
+                app:layout_constraintTop_toBottomOf="@id/perm_title" />
+
+            <Button
+                android:id="@+id/btn_grant_permission"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_zoom_blue_btn"
+                android:text="@string/btn_retry"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/transparent"
+                app:layout_constraintTop_toBottomOf="@id/perm_message" />
+
+            <Button
+                android:id="@+id/btn_open_settings"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_glass_panel"
+                android:backgroundTint="#1D293B"
+                android:text="@string/btn_settings"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/transparent"
+                app:layout_constraintTop_toBottomOf="@id/btn_grant_permission" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

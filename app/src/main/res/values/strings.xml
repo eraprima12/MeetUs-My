@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">MeetUs</string>
+    
+    <!-- Zoom Flow Dashboard -->
+    <string name="main_title">MeetUs</string>
+    <string name="main_subtitle">Zoom-Style Video Conferences</string>
+    <string name="action_new_meeting">New Meeting</string>
+    <string name="action_join">Join</string>
+    <string name="action_schedule">Schedule</string>
+    <string name="action_share_screen">Share Screen</string>
+    
+    <string name="pmi_title">Personal Meeting ID (PMI)</string>
+    <string name="pmi_id_default">889-402-1290</string>
+    <string name="btn_start_pmi">Start Meeting</string>
+    <string name="btn_copy_invite">Copy Link</string>
+    
+    <string name="recent_meetings_title">Recent Meetings</string>
+    <string name="no_recent_meetings">No recent meetings yet</string>
+    <string name="btn_rejoin">Rejoin</string>
+    
+    <!-- Pre-join & Dialogs -->
+    <string name="dialog_join_title">Join a Meeting</string>
+    <string name="dialog_new_meeting_title">Start a Meeting</string>
+    <string name="dialog_schedule_title">Schedule Meeting</string>
+    <string name="room_id_hint">Meeting ID or Personal Link</string>
+    <string name="display_name_hint">Your Name (Display Name)</string>
+    <string name="join_options_header">JOIN OPTIONS</string>
+    <string name="option_dont_connect_audio">Don\'t connect to audio</string>
+    <string name="option_turn_off_video">Turn off my video</string>
+    <string name="option_use_pmi">Use Personal Meeting ID (PMI)</string>
+    <string name="option_video_on">Video On</string>
+    
+    <string name="schedule_topic_hint">Meeting Topic</string>
+    <string name="schedule_date_hint">Date &amp; Time</string>
+    <string name="btn_schedule_confirm">Save &amp; Copy Link</string>
+
+    <string name="btn_join">Join</string>
+    <string name="btn_start">Start Meeting</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Bottom Navigation Tabs -->
+    <string name="tab_meet_chat">Meet &amp; Chat</string>
+    <string name="tab_meetings">Meetings</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_profile_title">Profile &amp; Display Name</string>
+    <string name="settings_server_title">Jitsi Server URL</string>
+    <string name="settings_server_hint">https://meet.jit.si</string>
+    <string name="settings_save_btn">Save Settings</string>
+    <string name="settings_saved_toast">Settings saved successfully!</string>
+    
+    <!-- Call Screen Strings -->
+    <string name="status_ready_text">Ready</string>
+    <string name="status_connecting_text">Connecting to room…</string>
+    <string name="status_connected_text">Connected</string>
+    <string name="status_ended_text">Call Ended</string>
+    <string name="status_failed_text">Connection Failed</string>
+    <string name="status_waiting_text">Waiting for participants…</string>
+    
+    <!-- Permissions and Error Handling -->
+    <string name="permission_denied_title">Permissions Required</string>
+    <string name="permission_denied_message">Camera and microphone access are required to start a video call. Please enable them in your settings.</string>
+    <string name="invalid_room_id">Please enter a valid Meeting ID</string>
+    <string name="btn_retry">Grant Permissions</string>
+    <string name="btn_settings">App Settings</string>
+    <string name="link_copied_toast">Meeting link copied to clipboard!</string>
+</resources>
+

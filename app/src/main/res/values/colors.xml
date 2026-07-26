@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Dark Palette -->
+    <color name="bg_dark_start">#06090F</color>
+    <color name="bg_dark_end">#0B0F19</color>
+    <color name="bg_card_dark">#121824</color>
+    
+    <!-- Premium Neon Accents -->
+    <color name="neon_cyan">#00F2FE</color>
+    <color name="neon_violet">#9B51E0</color>
+    <color name="neon_blue">#4FACFE</color>
+    <color name="neon_green">#00FF87</color>
+    
+    <!-- State/Status Colors -->
+    <color name="status_ready">#94A3B8</color>
+    <color name="status_connecting">#EAB308</color>
+    <color name="status_connected">#22C55E</color>
+    <color name="status_failed">#EF4444</color>
+    
+    <!-- Glassmorphism Elements -->
+    <color name="glass_fill">#2E1E293B</color>
+    <color name="glass_border">#2EFFFFFF</color>
+    <color name="glass_fill_light">#1DFFFFFF</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+    
+    <!-- Light Mode Theme Colors (Default) -->
+    <color name="light_bg_start">#F8FAFC</color>
+    <color name="light_bg_end">#F1F5F9</color>
+    <color name="light_card_bg">#FFFFFF</color>
+    <color name="light_card_border">#CBD5E1</color>
+    <color name="light_text_primary">#0F172A</color>
+    <color name="light_text_secondary">#334155</color>
+    <color name="light_text_muted">#64748B</color>
+    <color name="light_sheet_bg">#FFFFFF</color>
+    <color name="light_nav_bg">#FFFFFF</color>
+    <color name="light_divider">#E2E8F0</color>
+
+    <!-- Zoom Theme Colors -->
+    <color name="zoom_orange">#FF742E</color>
+    <color name="zoom_blue">#0E71EB</color>
+    <color name="zoom_action_blue">#2D8CFF</color>
+    <color name="zoom_card_bg">#1E293B</color>
+    <color name="zoom_sheet_bg">#0F172A</color>
+    <color name="zoom_divider">#334155</color>
+    
+    <!-- Standard Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>
